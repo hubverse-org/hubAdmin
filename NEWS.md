@@ -1,3 +1,5 @@
+# hubAdmin (development version)
+
 # hubAdmin 2.0.0
 
 This release tightens validation of hubs whose rounds set `round_id_from_variable` to `true`: every modeling task must now include the `round_id` variable among its task IDs, and so must a sample output type's `compound_taskid_set`. Hub configs that passed validation before can therefore now fail.
