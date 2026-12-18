@@ -10,7 +10,7 @@
     <a href="https://hubdocs.readthedocs.io/en/latest/" class="external-link"><img src="https://raw.githubusercontent.com/hubverse-org/hubStyle/main/inst/hubverse.png" id="logo" height="30" alt="hubverse"></a>
     <a class="navbar-brand me-2" href="../index.html">hubAdmin</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.10.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">2.0.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,11 +41,23 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="hubadmin-development-version">hubAdmin (development version)<a class="anchor" aria-label="anchor" href="#hubadmin-development-version"></a></h2>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.0.0" id="hubadmin-200">hubAdmin 2.0.0<a class="anchor" aria-label="anchor" href="#hubadmin-200"></a></h2>
+<p>This release tightens validation of hubs whose rounds set <code>round_id_from_variable</code> to <code>true</code>: every modeling task must now include the <code>round_id</code> variable among its task IDs, and so must a sample output type’s <code>compound_taskid_set</code>. Hub configs that passed validation before can therefore now fail.</p>
+<div class="section level3">
+<h3 id="breaking-changes-2-0-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-2-0-0"></a></h3>
+<ul><li>
+<code><a href="../reference/validate_config.html">validate_config()</a></code> and <code><a href="../reference/create_round.html">create_round()</a></code> now report an error when a round has <code>round_id_from_variable</code> set to <code>true</code> and a sample output type’s <code>compound_taskid_set</code> does not include the <code>round_id</code> variable. In <code><a href="../reference/validate_config.html">validate_config()</a></code> this includes an empty <code>compound_taskid_set</code> (<code>[]</code>). Hub configs that passed validation before can therefore now fail. Omitting <code>compound_taskid_set</code> remains valid (<a href="https://github.com/hubverse-org/hubAdmin/issues/159" class="external-link">#159</a>).</li>
+<li>
+<code><a href="../reference/validate_config.html">validate_config()</a></code> now reports an error for each modeling task whose task IDs do not include the <code>round_id</code> variable, when the round has <code>round_id_from_variable</code> set to <code>true</code>. Such configs previously passed validation when every modeling task in the round lacked the variable, or when the round had a single modeling task (<a href="https://github.com/hubverse-org/hubAdmin/issues/173" class="external-link">#173</a>).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-2-0-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-2-0-0"></a></h3>
 <ul><li>Fixed the instance and schema paths reported for invalid sample output type settings (<code>min_samples_per_task</code> greater than <code>max_samples_per_task</code>, or <code>compound_taskid_set</code> values that are not task IDs). The paths now point to the <code>output_type_id_params</code> and <code>compound_taskid_set</code> properties in the config and schema (<a href="https://github.com/hubverse-org/hubAdmin/issues/181" class="external-link">#181</a>).</li>
-<li>Breaking change: <code><a href="../reference/validate_config.html">validate_config()</a></code> and <code><a href="../reference/create_round.html">create_round()</a></code> now report an error when a round has <code>round_id_from_variable</code> set to <code>true</code> and a sample output type’s <code>compound_taskid_set</code> does not include the <code>round_id</code> variable. In <code><a href="../reference/validate_config.html">validate_config()</a></code> this includes an empty <code>compound_taskid_set</code> (<code>[]</code>). Hub configs that passed validation before can therefore now fail. Omitting <code>compound_taskid_set</code> remains valid (<a href="https://github.com/hubverse-org/hubAdmin/issues/159" class="external-link">#159</a>).</li>
-<li>Breaking change: <code><a href="../reference/validate_config.html">validate_config()</a></code> now reports an error for each modeling task whose task IDs do not include the <code>round_id</code> variable, when the round has <code>round_id_from_variable</code> set to <code>true</code>. Such configs previously passed validation when every modeling task in the round lacked the variable, or when the round had a single modeling task (<a href="https://github.com/hubverse-org/hubAdmin/issues/173" class="external-link">#173</a>).</li>
 <li>When the modeling tasks of a round list different <code>required</code> or <code>optional</code> values for the <code>round_id</code> variable, <code><a href="../reference/validate_config.html">validate_config()</a></code> now reports the error against the modeling tasks whose values differ from those most modeling tasks list, rather than against every modeling task whose values differ from the first modeling task’s. A modeling task that lacks the <code>round_id</code> variable no longer also produces this error (<a href="https://github.com/hubverse-org/hubAdmin/issues/173" class="external-link">#173</a>).</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.10.0" id="hubadmin-1100">hubAdmin 1.10.0<a class="anchor" aria-label="anchor" href="#hubadmin-1100"></a></h2>
 <ul><li>

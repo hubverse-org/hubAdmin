@@ -2,14 +2,17 @@
 
 ## hubAdmin (development version)
 
-- Fixed the instance and schema paths reported for invalid sample output
-  type settings (`min_samples_per_task` greater than
-  `max_samples_per_task`, or `compound_taskid_set` values that are not
-  task IDs). The paths now point to the `output_type_id_params` and
-  `compound_taskid_set` properties in the config and schema
-  ([\#181](https://github.com/hubverse-org/hubAdmin/issues/181)).
-- Breaking change:
-  [`validate_config()`](https://hubverse-org.github.io/hubAdmin/dev/reference/validate_config.md)
+## hubAdmin 2.0.0
+
+This release tightens validation of hubs whose rounds set
+`round_id_from_variable` to `true`: every modeling task must now include
+the `round_id` variable among its task IDs, and so must a sample output
+type’s `compound_taskid_set`. Hub configs that passed validation before
+can therefore now fail.
+
+### Breaking changes
+
+- [`validate_config()`](https://hubverse-org.github.io/hubAdmin/dev/reference/validate_config.md)
   and
   [`create_round()`](https://hubverse-org.github.io/hubAdmin/dev/reference/create_round.md)
   now report an error when a round has `round_id_from_variable` set to
@@ -20,14 +23,22 @@
   passed validation before can therefore now fail. Omitting
   `compound_taskid_set` remains valid
   ([\#159](https://github.com/hubverse-org/hubAdmin/issues/159)).
-- Breaking change:
-  [`validate_config()`](https://hubverse-org.github.io/hubAdmin/dev/reference/validate_config.md)
+- [`validate_config()`](https://hubverse-org.github.io/hubAdmin/dev/reference/validate_config.md)
   now reports an error for each modeling task whose task IDs do not
   include the `round_id` variable, when the round has
   `round_id_from_variable` set to `true`. Such configs previously passed
   validation when every modeling task in the round lacked the variable,
   or when the round had a single modeling task
   ([\#173](https://github.com/hubverse-org/hubAdmin/issues/173)).
+
+### Bug fixes
+
+- Fixed the instance and schema paths reported for invalid sample output
+  type settings (`min_samples_per_task` greater than
+  `max_samples_per_task`, or `compound_taskid_set` values that are not
+  task IDs). The paths now point to the `output_type_id_params` and
+  `compound_taskid_set` properties in the config and schema
+  ([\#181](https://github.com/hubverse-org/hubAdmin/issues/181)).
 - When the modeling tasks of a round list different `required` or
   `optional` values for the `round_id` variable,
   [`validate_config()`](https://hubverse-org.github.io/hubAdmin/dev/reference/validate_config.md)
